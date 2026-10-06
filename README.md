@@ -6,7 +6,7 @@ _Better Retrieval, Worse Robustness: How Multi-hop RAG Amplifies Upstream ASR Er
 
 EMNLP 2026, Main Conference
 
-[![arXiv](https://img.shields.io/badge/arXiv-2608.22872-b31b1b.svg)](https://arxiv.org/abs/2608.22872)
+[![arXiv](https://img.shields.io/badge/arXiv-2608.22872-b31b1b.svg)](https://arxiv.org/abs/2608.22872v2)
 [![Dataset](https://img.shields.io/badge/🤗%20Dataset-spoken--multihop--rag-yellow.svg)](https://huggingface.co/datasets/orcarouter/spoken-multihop-rag)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10+-green.svg)](https://python.org)
@@ -58,7 +58,7 @@ If you use this code or build on our findings, please cite:
   booktitle = {Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing},
   year      = {2026},
   note      = {To appear},
-  url       = {https://arxiv.org/abs/2608.22872}
+  url       = {https://arxiv.org/abs/2608.22872v2}
 }
 ```
 
