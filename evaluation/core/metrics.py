@@ -81,26 +81,19 @@ def word_error_rate(hypothesis: str, reference: str) -> float:
     if not ref_words:
         return 0.0 if not hyp_words else 1.0
 
-    # Dynamic programming for edit distance
-    d = [[0] * (len(hyp_words) + 1) for _ in range(len(ref_words) + 1)]
-
-    for i in range(len(ref_words) + 1):
-        d[i][0] = i
-    for j in range(len(hyp_words) + 1):
-        d[0][j] = j
-
-    for i in range(1, len(ref_words) + 1):
-        for j in range(1, len(hyp_words) + 1):
-            if ref_words[i - 1] == hyp_words[j - 1]:
-                d[i][j] = d[i - 1][j - 1]
+    # The distance is symmetric; use the shorter word list for the DP row.
+    short, long = sorted((ref_words, hyp_words), key=len)
+    previous = list(range(len(short) + 1))
+    current = [0] * (len(short) + 1)
+    for i, long_word in enumerate(long, 1):
+        current[0] = i
+        for j, short_word in enumerate(short, 1):
+            if long_word == short_word:
+                current[j] = previous[j - 1]
             else:
-                d[i][j] = min(
-                    d[i - 1][j] + 1,  # deletion
-                    d[i][j - 1] + 1,  # insertion
-                    d[i - 1][j - 1] + 1,  # substitution
-                )
-
-    return d[len(ref_words)][len(hyp_words)] / len(ref_words)
+                current[j] = 1 + min(previous[j], current[j - 1], previous[j - 1])
+        previous, current = current, previous
+    return previous[-1] / len(ref_words)
 
 
 def entity_error_rate(
